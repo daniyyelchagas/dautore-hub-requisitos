@@ -1,0 +1,733 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D’AUTORE Hub — Levantamento de Requisitos</title>
+<meta name="description" content="Levantamento de requisitos do aplicativo e do sistema de gestão da alfaiataria D’AUTORE.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#211e19;--muted:#655e52;--paper:#f6f2e9;--white:#fffcf6;--line:#ddd3c1;--gold:#805a24;--light-gold:#dbbc84;--black:#1b1916;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}
+body{margin:0;line-height:1.55}
+.wrap{width:min(1120px,calc(100% - 64px));margin-inline:auto}
+.top{background:var(--black);color:#fff8e8;border-bottom:1px solid #504337}
+.top-inner{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{text-decoration:none;color:inherit;font-family:"Playfair Display",Georgia,serif;font-size:1.36rem;letter-spacing:.08em;white-space:nowrap}
+.brand span{color:var(--light-gold);font:600 .75rem system-ui,sans-serif;letter-spacing:.19em;margin-left:5px}
+#account{display:flex;gap:14px;flex-wrap:wrap;justify-content:flex-end}
+#account a{color:#f1d5a6;font-size:.875rem;text-underline-offset:4px}
+.hero{background:linear-gradient(110deg,#1b1916 48%,#31271b);color:#fff9eb;border-bottom:3px solid #ba965c}
+.hero-inner{padding:44px 0 51px}
+.eyebrow{font-size:.82rem;letter-spacing:.18em;color:var(--gold);font-weight:700;margin:0 0 9px}
+.hero .eyebrow{color:var(--light-gold)}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.13;margin:0 0 14px;font-weight:600}
+h1{font-size:clamp(2.4rem,6vw,4.4rem);letter-spacing:-.035em}
+.title-break{display:none}
+h2{font-size:clamp(1.7rem,4vw,2.4rem)}
+h3{font-size:1.35rem}
+p{margin:0 0 15px}
+.hero p:last-child{color:#ebdecb;max-width:620px;margin-bottom:0}
+.notice{display:flex;align-items:baseline;gap:13px;padding:15px 18px;margin-block:24px;border-left:3px solid #a98246;background:#eee5d4;color:#4e4333;font-size:.94rem}
+.notice strong{color:#5c411b}
+.layout{display:grid;grid-template-columns:235px minmax(0,1fr);gap:24px;align-items:start}
+.card,.side{background:var(--white);border:1px solid var(--line);border-radius:8px}
+.card{padding:clamp(20px,4vw,38px);min-width:0}
+.side{padding:16px;position:sticky;top:16px}
+.status-label{font-weight:700;color:var(--gold);margin:0 0 6px;font-size:.88rem}
+progress{display:block;appearance:none;width:100%;height:6px;border:0;border-radius:10px;overflow:hidden;background:#e8dfce;accent-color:#967143}
+progress::-webkit-progress-bar{background:#e8dfce}
+progress::-webkit-progress-value{background:#967143}
+progress::-moz-progress-bar{background:#967143}
+.steps{display:grid;gap:3px;margin-top:13px}
+.steps button{display:flex;align-items:center;gap:9px;width:100%;text-align:left;background:transparent;color:var(--muted);border-color:transparent;font-size:.875rem;padding:6px;min-height:40px}
+.steps [aria-current]{background:#efe6d6;color:#493211;font-weight:700}
+.steps span{display:grid;place-items:center;flex:none;width:25px;height:25px;border-radius:50%;background:#f0e8d8;color:#614823;font-size:.76rem}
+.mobile-step{display:none}
+.intro{color:var(--muted);margin-bottom:24px}
+.field{display:grid;gap:6px;margin:0 0 18px}
+.field>span,.fieldset legend{font-size:.95rem;font-weight:650}
+input,textarea,select,button{font:inherit}
+input,textarea,select{color:var(--ink);width:100%;border:1px solid #b9a991;border-radius:5px;background:#fffefa;padding:9px 11px;min-height:45px}
+textarea{min-height:91px;resize:vertical}
+input[type=checkbox],input[type=radio]{width:19px;height:19px;min-height:auto;margin:0;accent-color:#805a24;flex:none}
+.fieldset{border:0;padding:0;margin:0 0 20px;min-width:0}
+.fieldset legend{margin:0 0 8px;padding:0}
+.choices{display:flex;flex-wrap:wrap;gap:7px}
+.choice{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:5px;min-height:43px;font-size:.9rem;background:#fffefa}
+.choice:has(:checked){background:#efe5d3;border-color:#9d7a47}
+button,.button{border:1px solid #a88d61;border-radius:5px;color:#523a17;background:transparent;padding:9px 13px;min-height:44px;font-weight:640;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;line-height:1.25}
+button.primary,.button.primary{background:#332719;color:#fff8eb;border-color:#332719}
+button:hover,.button:hover{filter:brightness(.94);box-shadow:0 1px 3px #1b19161e}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #93652d;outline-offset:3px}
+.actions,.row-actions{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+.actions{justify-content:space-between;border-top:1px solid var(--line);margin-top:27px;padding-top:19px}
+.actions .row-actions{margin-left:auto}
+.save-state{margin:12px 0 0;color:var(--muted);font-size:.9rem;min-height:1.4em}
+.save-state.error,.error{color:#8c3023}
+.help{color:var(--muted);font-size:.9rem}
+.repeat{border:1px solid var(--line);border-radius:6px;padding:15px;margin:0 0 12px;background:#faf5ea;min-width:0}
+.repeat>legend{font-weight:700;font-size:.94rem;padding-inline:6px}
+.repeat .field:last-child{margin-bottom:0}
+.repeat .row-actions{margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.section{margin:22px 0 26px}
+.table-scroll{overflow:auto;max-width:100%;border:1px solid var(--line);border-radius:5px;margin:13px 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+td,th{border-bottom:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:middle}
+thead th{background:#efe6d7}
+tbody tr:last-child>*{border-bottom:0}
+.matrix th:first-child{min-width:134px}
+.matrix select{min-width:133px}
+.permissions td:not(:first-child){text-align:center}
+.permissions th:not(:first-child){white-space:nowrap;text-align:center}
+.file-list{list-style:none;padding:0;margin:14px 0}
+.file-list li{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:8px 0;overflow-wrap:anywhere}
+.summary{list-style:none;margin:15px 0 22px;padding:0}
+.summary li{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:8px 0}
+.receipt{background:#eee5d4;border-radius:5px;padding:15px;overflow-wrap:anywhere}
+.admin-records{display:grid;gap:10px}
+.admin-records button{justify-content:flex-start;overflow-wrap:anywhere;text-align:left}
+.admin-details{border-top:1px solid var(--line);padding-top:18px;margin-top:21px}
+dl{margin:0}
+dt{font-weight:650;margin-top:10px}
+dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+details{padding:11px 0;border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:650}
+.footer{border-top:1px solid var(--line);color:var(--muted);padding:18px 0;margin-top:28px;display:flex;gap:12px;justify-content:space-between;font-size:.875rem}
+[hidden]{display:none!important}
+@media(max-width:740px){
+.wrap{width:calc(100% - 28px)}
+.top-inner{min-height:60px}
+.hero-inner{padding:28px 0 32px}
+.title-break{display:block}
+.notice{margin-block:15px;display:block;padding:11px 13px}
+.notice strong{display:block;margin-bottom:2px}
+.layout{grid-template-columns:minmax(0,1fr);gap:12px}
+.side{position:static;padding:12px}
+.steps{display:none}
+.mobile-step{display:block;margin:10px 0 0}
+.mobile-step select{min-height:43px}
+.card{padding:19px 15px}
+}
+@media(max-width:410px){.grid{grid-template-columns:minmax(0,1fr)}.actions>button{margin-right:auto}.actions .row-actions{margin-left:0}.section{margin-block:18px}}
+</style>
+
+</head>
+<body>
+<header class="top"><div class="wrap top-inner">
+<a class="brand" href="#app" aria-label="D’AUTORE Hub, formulário">D’AUTORE <span>HUB</span></a>
+<nav id="account" aria-label="Conta"></nav>
+</div></header>
+<div class="hero"><div class="wrap hero-inner">
+<p class="eyebrow">D’AUTORE ALFAIATARIA</p>
+<h1>Levantamento de<br class="title-break"> Requisitos</h1>
+<p>Conte como a alfaiataria funciona hoje e o que o aplicativo e o sistema de gestão precisam oferecer à sua equipe.</p>
+</div></div>
+<div class="wrap notice"><strong>Privacidade</strong><span>Descreva os processos da alfaiataria. Use exemplos fictícios e documentos em branco ou anonimizados. Evite incluir dados reais de clientes.</span></div>
+<div class="wrap notice"><strong>Versão local</strong><span>O rascunho fica neste navegador. Ao concluir, baixe o JSON ou CSV e envie o arquivo por um canal privado. Esta versão gera arquivos e não envia respostas automaticamente.</span></div><main id="app" class="wrap"><section class="card"><p>Carregando o formulário…</p></section></main>
+<footer class="wrap footer">D’AUTORE Hub <span>Levantamento de requisitos</span></footer>
+<script>
+const offlineKey = 'dautore-requisitos-local-v1';
+let inMemoryDraft = null;
+async function api(path, init) {
+  if (path === '/api/sessao') return { conectado: true, admin: false };
+  if (path === '/api/resposta') {
+    if (!init) {
+      try { return JSON.parse(localStorage.getItem(offlineKey)) || null; }
+      catch { return null; }
+    }
+    const input = JSON.parse(init.body);
+    inMemoryDraft = { dados: input.dados, versao: input.versao + 1, atualizado: new Date().toISOString() };
+    try { localStorage.setItem(offlineKey, JSON.stringify(inMemoryDraft)); }
+    catch { throw new Error('Este navegador bloqueou a gravação local. Baixe o JSON na etapa de revisão antes de fechar.'); }
+    return inMemoryDraft;
+  }
+  if (path === '/api/anexos') return { id: crypto.randomUUID(), nome: init.body.name, bytes: init.body.size };
+  throw new Error('Recurso indisponível nesta versão local.');
+}
+function exportOffline(action) {
+  if (!data.confirmado) return note('Confirme que o conteúdo foi anonimizado antes de baixar.', true);
+  const json = action === 'export-json';
+  const exported = new Date().toISOString();
+  const payload = json ? JSON.stringify({ exportado: exported, dados: data }, null, 2) :
+    toCsv({ dados: data, protocolo: '', enviado: '' }).replace('"Protocolo";"Enviado em (UTC)";', '"Protocolo (quando enviado pelo site)";"Envio pelo site (UTC)";');
+  const blob = new Blob([payload], { type: json ? 'application/json' : 'text/csv;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement('a');
+  anchor.href = url;
+  anchor.download = 'DAUTORE-Resposta.' + (json ? 'json' : 'csv');
+  anchor.click();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+  note('Arquivo gerado. Compartilhe-o apenas com o responsável pela coleta.');
+}
+function csvCell(value) {
+  let content = String(value ?? '');
+  if (/^[\s]*[=+@-]|^[\r\n\t]/.test(content)) content = "'" + content;
+  return '"' + content.replaceAll('"', '""') + '"';
+}
+
+function toCsv(record) {
+  const rows = [['Protocolo', 'Enviado em (UTC)', 'Etapa', 'Campo', 'Resposta']];
+  function flatten(value, path, stage) {
+    if (value && typeof value === 'object') {
+      for (const [key, entry] of Object.entries(value)) {
+        const label = Array.isArray(value) ? String(Number(key) + 1) : key;
+        flatten(entry, path ? path + ' / ' + label : label, stage);
+      }
+    } else if (value !== '' && value != null) {
+      rows.push([record.protocolo, record.enviado, stage, path, value === true ? 'Sim' : value === false ? 'Não' : value]);
+    }
+  }
+  record.dados.etapas.forEach((entry, index) => {
+    flatten(entry, '', sectionNames[index]);
+    if (index === 1) flatten(record.dados.produtos, 'Produtos', sectionNames[index]);
+    if (index === 2) {
+      flatten(record.dados.medidas, 'Medidas', sectionNames[index]);
+      const products = new Map(record.dados.produtos.map(item => [item.id, item.Nome]));
+      const measures = new Map(record.dados.medidas.map(item => [item.id, item.Nome]));
+      for (const [key, value] of Object.entries(record.dados.associacoes)) {
+        const [product, measure] = key.split(':');
+        rows.push([record.protocolo, record.enviado, sectionNames[index],
+          (products.get(product) || product) + ' / ' + (measures.get(measure) || measure), value]);
+      }
+    }
+    if (index === 4) flatten(record.dados.producao, 'Etapas em ordem', sectionNames[index]);
+    if (index === 7) flatten(record.dados.permissoes, 'Permissões', sectionNames[index]);
+    if (index === 8) for (const file of record.dados.anexos) {
+      rows.push([record.protocolo, record.enviado, sectionNames[index], file.categoria, file.nome]);
+    }
+  });
+  return '\ufeff' + rows.map(row => row.map(csvCell).join(';')).join('\r\n');
+}
+
+
+const titles = ['Cadastro de clientes', 'Produtos e personalizações', 'Medidas e modelagem', 'Pedidos e pagamentos', 'Produção', 'Agendamentos', 'Entregas', 'Usuários e permissões', 'Documentos de referência', 'Prioridades e observações'];
+const intros = [
+  'Descreva o cadastro que a equipe usa e o que deve mudar.',
+  'Liste as peças confeccionadas e detalhe as opções que o sistema deve oferecer.',
+  'Cadastre cada medida e indique quais são usadas em cada produto. Diferencie as medidas corporais das medidas finais das peças.',
+  'Descreva como os pedidos são registrados e como os pagamentos são controlados.',
+  'Monte a sequência de produção e indique as variações por peça.',
+  'Descreva como a equipe organiza os atendimentos e evita conflitos de agenda.',
+  'Descreva o que acontece entre a peça ficar pronta e a entrega ser confirmada.',
+  'Escolha um perfil e marque quais ações ele poderá realizar em cada área.',
+  'Anexe somente modelos em branco ou documentos anonimizados. Remova nomes, contatos, imagens e identificadores dos clientes.',
+  'Indique o que precisa entrar na primeira versão e o que pode ficar para depois.'
+];
+
+const multi = (label, options) => ({ label, options: options.split('|') });
+const textQuestion = (label, help = '') => ({ label, help });
+const fields = [
+  [multi('Informações registradas hoje', 'Nome|Telefone|E-mail|Endereço|Datas importantes|Preferências|Observações|Outro'),
+   textQuestion('Campos obrigatórios e opcionais', 'Liste os campos e indique quando são obrigatórios.'),
+   multi('Clientes podem compartilhar telefone?', 'Sim|Não|Depende'),
+   multi('Clientes podem compartilhar e-mail?', 'Sim|Não|Depende'),
+   textQuestion('Regras para telefone e e-mail compartilhados', 'Como distinguir os cadastros?'),
+   textQuestion('Endereços, datas importantes e preferências'),
+   textQuestion('Outras regras ou observações do cadastro')],
+  [textQuestion('Combinações e conjuntos de produtos', 'Quais combinações são vendidas e como precisam ser registradas?'),
+   textQuestion('Regras gerais de catálogo', 'O que a equipe precisa controlar em relação a tecidos, modelos, acabamentos e disponibilidade?')],
+  [textQuestion('Histórico de medidas', 'Quais versões devem ser guardadas? Quando reutilizar uma versão anterior?'),
+   textQuestion('Ajustes durante as provas', 'O que deve ser registrado e quem poderá alterar as medidas?'),
+   textQuestion('Regras gerais de unidade, precisão e modelagem')],
+  [multi('Informações registradas no pedido', 'Cliente|Itens|Referências|Status|Prazo|Responsável|Valores|Observações|Outro'),
+   multi('Várias peças no mesmo pedido?', 'Sim|Não|Depende'),
+   textQuestion('Prazos individuais por peça e entrega do pedido'),
+   multi('Formas de pagamento', 'Pix|Cartão de crédito|Cartão de débito|Dinheiro|Transferência|Boleto|Outra'),
+   textQuestion('Valores, descontos, entradas, parcelas e pagamentos pendentes'),
+   textQuestion('Alterações e cancelamentos', 'Inclua aprovações, reembolsos e impactos na produção.'),
+   textQuestion('Observações e referências por pedido ou peça')],
+  [textQuestion('Diferenças do processo entre produtos'),
+   textQuestion('Registros de início e conclusão', 'Quem registra, quais datas e quais evidências são necessárias?'),
+   textQuestion('Provas, ajustes e correções'),
+   textQuestion('Controle de qualidade', 'Defina critérios, responsáveis e o que acontece em caso de reprovação.')],
+  [multi('Tipos de atendimento', 'Primeiro atendimento|Tomada de medidas|Prova|Ajuste|Retirada|Outro'),
+   textQuestion('Duração de cada tipo de atendimento', 'Informe a duração típica, intervalos e possíveis exceções.'),
+   textQuestion('Horários de funcionamento e disponibilidade dos colaboradores'),
+   textQuestion('Vínculos com clientes, pedidos e peças'),
+   textQuestion('Regras de reagendamento e cancelamento'),
+   multi('Canais de lembrete', 'WhatsApp|E-mail|SMS|Notificação do aplicativo|Nenhum|Outro'),
+   textQuestion('Quem recebe os lembretes e com qual antecedência?')],
+  [multi('Modalidades de entrega', 'Retirada na loja|Entrega própria|Transportadora ou Correios|Outra'),
+   multi('As entregas podem ser parciais?', 'Sim|Não|Depende'),
+   textQuestion('Agendamento e registro de entregas parciais'),
+   multi('Informações para confirmar a entrega', 'Data e hora|Responsável|Recebedor|Comprovante|Código de rastreio|Outra'),
+   textQuestion('Quem entrega e quem confirma o recebimento?')],
+  [textQuestion('Restrições adicionais por perfil', 'Por exemplo, acesso exclusivo a pedidos próprios, aprovação do gerente ou escopo por unidade.')],
+  [textQuestion('Contexto sobre os documentos', 'Indique quais modelos a equipe usa e o que precisa ser reproduzido no sistema.')],
+  [multi('Prioridades da primeira versão', 'Clientes|Produtos e personalizações|Medidas e modelagem|Pedidos e pagamentos|Produção|Agendamentos|Entregas|Usuários e permissões|Outro'),
+   textQuestion('Principais dificuldades do processo atual'),
+   textQuestion('Expectativas para o aplicativo e para o sistema de gestão'),
+   textQuestion('Funcionalidades futuras'),
+   textQuestion('Observações adicionais e ordem de prioridade')]
+];
+const single = new Set(['Clientes podem compartilhar telefone?', 'Clientes podem compartilhar e-mail?', 'Várias peças no mesmo pedido?', 'As entregas podem ser parciais?']);
+const productSpecs = [['Nome', 'input', 'Ex.: camisa sob medida'], ['Personalizações', 'textarea'], ['Tecidos', 'input'], ['Modelos', 'input'], ['Acabamentos', 'input']];
+const measureSpecs = [['Nome', 'input', 'Ex.: circunferência do tórax'], ['Tipo', ['Corporal', 'Final da peça', 'Ambas']], ['Unidade', ['cm', 'mm', 'pol.', 'Outra']], ['Precisão', 'input', 'Ex.: 0,5 cm'], ['Obrigatoriedade padrão', ['Obrigatória', 'Opcional', 'Depende do produto']], ['Descrição', 'textarea', 'Explique como e onde a medida é tomada.']];
+const productionSpecs = [['Nome', 'input', 'Ex.: corte'], ['Responsáveis por função', 'input'], ['Produtos aplicáveis', 'products'], ['Atividade e critérios de conclusão', 'textarea']];
+const collections = { produtos: ['produto', productSpecs], medidas: ['medida', measureSpecs], producao: ['etapa de produção', productionSpecs] };
+const roles = ['Proprietário / administrador', 'Gerente', 'Vendedor', 'Alfaiate', 'Outro colaborador', 'Cliente final'];
+const modules = ['Financeiro', 'Medidas', 'Clientes', 'Pedidos', 'Produção', 'Agendamentos', 'Entregas', 'Produtos e personalizações', 'Usuários e permissões', 'Documentos'];
+const privileges = ['Visualizar', 'Cadastrar', 'Editar', 'Excluir'];
+const categories = ['Ficha de medidas', 'Catálogo de produtos', 'Ficha de pedido', 'Documento de produção', 'Modelo de agendamento', 'Outro documento'];
+const blank = () => ({
+  etapa: 0, concluidas: [], etapas: titles.map(() => ({})), produtos: [], medidas: [], producao: [],
+  associacoes: {}, permissoes: {}, anexos: [], confirmado: false
+});
+const app = document.querySelector('#app');
+const account = document.querySelector('#account');
+let data = blank();
+let record = null;
+let session;
+let role = roles[0];
+let matrixProduct = '';
+let category = categories[0];
+let anonymousFile = false;
+let working = false;
+let dirty = false;
+let hasProgress = false;
+let timer;
+let adminItems = [];
+let adminPage;
+let draftError = '';
+const sectionNames = titles; const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+const signIn = path => '/signin-with-chatgpt?return_to=' + encodeURIComponent(path);
+const date = value => new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' }).format(new Date(value));
+const btn = (action, label, attrs = '') => '<button type="button" data-action="' + action + '" ' + attrs + '>' + label + '</button>';
+const options = (values, selected) => values.map(value => '<option' + (value === selected ? ' selected' : '') + '>' + esc(value) + '</option>').join('');
+const note = (message, error = false) => {
+  const target = document.querySelector('#save-state');
+  if (target) {
+    target.textContent = message;
+    target.classList.toggle('error', error);
+  }
+};
+
+async function hostedApi(path, init) {
+  const response = await fetch(path, init);
+  const body = await response.json().catch(() => null);
+  if (!response.ok) throw new Error(body?.erro || 'Não foi possível concluir. Verifique sua conexão e tente novamente.');
+  return body;
+}
+
+function question(field, index) {
+  const { label, help, options } = field;
+  const value = data.etapas[data.etapa][label];
+  if (!options) return '<label class="field"><span>' + esc(label) + '</span>' +
+    (help ? '<small class="help">' + esc(help) + '</small>' : '') +
+    '<textarea maxlength="5000" data-question="' + index + '">' + esc(value) + '</textarea></label>';
+  const radio = single.has(label);
+  return '<fieldset class="fieldset"><legend>' + esc(label) + '</legend><div class="choices">' +
+    options.map(option => '<label class="choice"><input type="' + (radio ? 'radio' : 'checkbox') + '" name="q' + index +
+      '" data-question="' + index + '" value="' + esc(option) + '"' + ((radio ? value === option : value?.includes(option)) ? ' checked' : '') +
+      '>' + esc(option) + '</label>').join('') + '</div></fieldset>';
+}
+
+function editField(key, item, spec) {
+  const [label, kind, hint] = spec;
+  const value = item[label] ?? '';
+  const attr = ' data-collection="' + key + '" data-item="' + item.id + '" data-key="' + esc(label) + '"';
+  let input;
+  if (Array.isArray(kind)) input = '<select' + attr + '><option value="">Selecione</option>' + options(kind, value) + '</select>';
+  else if (kind === 'products') {
+    return '<fieldset class="fieldset"><legend>' + esc(label) + '</legend><div class="choices">' +
+      data.produtos.map((product, index) => '<label class="choice"><input type="checkbox"' + attr + ' value="' + product.id +
+        '"' + (value.includes(product.id) ? ' checked' : '') + '>' + esc(product.Nome || 'Produto ' + (index + 1)) + '</label>').join('') +
+      '<label class="choice"><input type="checkbox"' + attr + ' value="todos"' + (value.includes('todos') ? ' checked' : '') + '>Todos os produtos</label></div></fieldset>';
+  } else if (kind === 'textarea') {
+    input = '<textarea maxlength="2500"' + attr + ' placeholder="' + esc(hint) + '">' + esc(value) + '</textarea>';
+  } else input = '<input maxlength="160"' + attr + ' placeholder="' + esc(hint) + '" value="' + esc(value) + '">';
+  return '<label class="field"><span>' + esc(label) + '</span>' + input + '</label>';
+}
+
+function repeat(key, title) {
+  const [label, specs] = collections[key];
+  return '<section class="section"><h3>' + title + '</h3>' + (data[key].length ? '' : '<p class="help">Você pode adicionar quantos itens forem necessários.</p>') +
+    data[key].map((item, index) => {
+      const attrs = 'data-list="' + key + '" data-index="' + index + '"';
+      const moves = key === 'producao' ? btn('move-up', 'Subir', attrs + (index === 0 ? ' disabled' : '')) +
+        btn('move-down', 'Descer', attrs + (index === data[key].length - 1 ? ' disabled' : '')) : '';
+      return '<fieldset class="repeat"><legend>' + esc(label[0].toUpperCase() + label.slice(1)) + ' ' + (index + 1) + '</legend><div class="grid">' +
+        specs.map(spec => editField(key, item, spec)).join('') + '</div><div class="row-actions">' +
+        moves + btn('remove', 'Remover', attrs + ' aria-label="Remover ' + label + ' ' + (index + 1) + '"') + '</div></fieldset>';
+    }).join('') + btn('add', 'Adicionar ' + label, 'data-list="' + key + '"') + '</section>';
+}
+
+function matrix() {
+  let content = '<p class="help">Cadastre produtos na etapa 2 e medidas acima para montar a matriz.</p>';
+  if (data.produtos.length && data.medidas.length) {
+    matrixProduct = data.produtos.some(item => item.id === matrixProduct) ? matrixProduct : data.produtos[0].id;
+    const current = data.produtos.find(item => item.id === matrixProduct);
+    content = '<label class="field"><span>Produto da matriz</span><select id="matrix-product">' +
+      data.produtos.map((item, index) => '<option value="' + item.id + '"' + (item.id === matrixProduct ? ' selected' : '') + '>' +
+        esc(item.Nome || 'Produto ' + (index + 1)) + '</option>').join('') + '</select></label>' +
+      '<div class="table-scroll" tabindex="0" role="region" aria-label="Matriz de medidas"><table class="matrix"><thead><tr><th scope="col">Medida</th><th scope="col">Uso no produto</th></tr></thead><tbody>' +
+      data.medidas.map((item, index) => {
+        const label = item.Nome || 'Medida ' + (index + 1);
+        const key = matrixProduct + ':' + item.id;
+        return '<tr><th scope="row">' + esc(label) + '</th><td><select aria-label="' + esc(label + ' em ' + (current.Nome || 'produto selecionado')) +
+          '" data-link="' + key + '"><option value="">A definir</option>' +
+          options(['Obrigatória', 'Opcional', 'Não se aplica'], data.associacoes[key]) + '</select></td></tr>';
+      }).join('') + '</tbody></table></div>';
+  }
+  return '<section class="section"><h3>Matriz de produtos e medidas</h3><p class="help">Selecione um produto para classificar as medidas necessárias. Cada produto mantém suas próprias escolhas.</p>' + content + '</section>';
+}
+
+function permissions() {
+  return '<label class="field"><span>Perfil</span><select id="role">' + options(roles, role) + '</select></label>' +
+    '<div class="table-scroll" tabindex="0" role="region" aria-label="Matriz de permissões"><table class="permissions"><thead><tr><th scope="col">Área</th>' +
+    privileges.map(action => '<th scope="col">' + action + '</th>').join('') + '</tr></thead><tbody>' +
+    modules.map(module => '<tr><th scope="row">' + module + '</th>' + privileges.map(action => {
+      const value = data.permissoes[role]?.[module]?.includes(action);
+      return '<td><input type="checkbox" aria-label="' + esc(role + ' — ' + action + ' — ' + module) +
+        '" data-module="' + module + '" value="' + action + '"' + (value ? ' checked' : '') + '></td>';
+    }).join('') + '</tr>').join('') + '</tbody></table></div>';
+}
+
+function files() {
+  return '<div class="section"><label class="field"><span>Tipo de documento</span><select id="category">' +
+    options(categories, category) + '</select></label><label class="choice"><input id="anonymous-file" type="checkbox"' +
+    (anonymousFile ? ' checked' : '') + '>Confirmo que o documento está em branco ou anonimizado.</label>' +
+    '<label class="field"><span>Arquivo</span><small class="help">O formulário guarda o nome do documento. Envie o arquivo anonimizado separadamente junto com as respostas.</small>' +
+    '<input id="file" type="file" accept=".pdf,.xlsx,.csv,.docx,.png,.jpg,.jpeg"></label>' + btn('upload', 'Registrar nome do documento') +
+    '<ul class="file-list">' + data.anexos.map((item, index) => '<li><span><strong>' + esc(item.categoria) + '</strong><br>' +
+      esc(item.nome) + '</span>' + btn('detach', 'Remover', 'data-index="' + index + '"') + '</li>').join('') + '</ul></div>';
+}
+
+function review() {
+  return '<ul class="summary">' + titles.map((title, index) => '<li><span>' + esc(title) + (data.concluidas.includes(index) ? '' : ' <small class="help">(a revisar)</small>') +
+    '</span>' + btn('jump', 'Revisar', 'data-index="' + index + '" aria-label="Revisar ' + esc(title) + '"') + '</li>').join('') +
+    '</ul><label class="choice"><input id="confirmation" type="checkbox"' + (data.confirmado ? ' checked' : '') +
+    '>Confirmo que as respostas e os documentos não contêm dados pessoais de clientes.</label>';
+}
+
+
+function render(focus = false) {
+  if (record?.enviado) {
+    app.innerHTML = '<section class="card"><p class="eyebrow">RESPOSTA RECEBIDA</p><h2>Obrigado pela contribuição</h2>' +
+      '<p>As respostas foram registradas e estão disponíveis na área privada de administração.</p><p class="receipt"><strong>Protocolo</strong><br>' +
+      esc(record.protocolo) + '<br><span class="help">Recebido em ' + esc(date(record.enviado)) + '</span></p></section>';
+    if (focus) focusHeading();
+    return;
+  }
+  const stage = data.etapa;
+  const reviewing = stage === 10;
+  const stepTitles = [...titles, 'Revisão e envio'];
+  const sidebar = '<aside class="side"><p class="status-label">' + data.concluidas.length + ' de 10 etapas revisadas</p>' +
+    '<progress aria-label="Etapas revisadas" max="10" value="' + data.concluidas.length + '"></progress><nav class="steps" aria-label="Etapas">' +
+    stepTitles.map((title, index) => btn('jump', '<span>' + (index === 10 ? '✓' : index + 1) + '</span>' + esc(title),
+      'data-index="' + index + '"' + (index === stage ? ' aria-current="step"' : ''))).join('') +
+    '</nav><label class="field mobile-step"><span class="help">Ir para a etapa</span><select id="mobile-step">' +
+    stepTitles.map((title, index) => '<option value="' + index + '"' + (index === stage ? ' selected' : '') + '>' +
+      (index === 10 ? '' : (index + 1) + ' · ') + esc(title) + '</option>').join('') + '</select></label></aside>';
+  let body = '';
+  if (reviewing) body = review();
+  else {
+    if (stage === 1) body += repeat('produtos', 'Produtos confeccionados');
+    if (stage === 2) body += repeat('medidas', 'Catálogo de medidas') + matrix();
+    if (stage === 4) body += repeat('producao', 'Etapas em ordem de execução');
+    if (stage === 7) body += permissions();
+    if (stage === 8) body += files();
+    body += fields[stage].map(question).join('');
+  }
+  app.innerHTML = '<div class="layout">' + sidebar + '<section class="card" aria-labelledby="section-heading">' +
+    '<p class="eyebrow">' + (reviewing ? 'ENVIO DA RESPOSTA' : 'ETAPA ' + (stage + 1) + ' DE 10') + '</p>' +
+    '<h2 id="section-heading" tabindex="-1">' + esc(stepTitles[stage]) + '</h2><p class="intro">' +
+    (reviewing ? 'Revise as etapas antes de enviar. Baixe as respostas e encaminhe o arquivo em uma conversa privada.' : intros[stage]) +
+    '</p>' + body + '<div class="actions">' + (stage ? btn('back', 'Voltar') : '') +
+    '<div class="row-actions">' + btn('save', 'Salvar rascunho') +
+    (reviewing ? btn('export-csv', 'Baixar CSV') + btn('export-json', 'Baixar JSON', 'class="primary"') : btn('next', stage === 9 ? 'Revisar respostas' : 'Avançar', 'class="primary"')) +
+    '</div></div><p class="save-state" id="save-state" role="status" aria-live="polite"></p></section></div>';
+  if (draftError) note(draftError, true);
+  else if (dirty) note('Alterações pendentes.');
+  else if (record) note('Rascunho salvo neste navegador em ' + date(record.atualizado) + '.');
+  else note('O rascunho fica neste navegador. Baixe o JSON para guardar uma cópia.');
+  if (focus) focusHeading();
+}
+
+function focusHeading() {
+  const heading = app.querySelector('h2');
+  if (!heading) return;
+  heading.tabIndex = -1;
+  heading.focus({ preventScroll: true });
+  const margin = 18;
+  window.scrollTo({ top: heading.getBoundingClientRect().top + window.scrollY - margin, behavior: 'instant' });
+}
+
+let inFlight;
+async function saveDraft(explicit = false) {
+  clearTimeout(timer);
+  if (inFlight) {
+    await inFlight;
+    if (dirty) return saveDraft(explicit);
+    return !draftError;
+  }
+  if (!dirty && !explicit) return !draftError;
+  if (working || record?.enviado) return false;
+  dirty = false;
+  draftError = '';
+  const snapshot = JSON.stringify({ dados: data, versao: record?.versao ?? 0 });
+  note('Salvando rascunho…');
+  inFlight = (async () => {
+    try {
+      record = await api('/api/resposta', {
+        method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: snapshot
+      });
+      note(dirty ? 'Alterações pendentes.' : 'Rascunho salvo neste navegador em ' + date(record.atualizado) + '.');
+      return true;
+    } catch (error) {
+      draftError = error.message;
+      dirty = true;
+      note(error.message, true);
+      return false;
+    }
+  })();
+  const result = await inFlight;
+  inFlight = null;
+  return result;
+}
+
+function changed() {
+  dirty = true;
+  draftError = '';
+  note('Alterações pendentes.');
+  clearTimeout(timer);
+  timer = setTimeout(() => saveDraft(), 650);
+}
+
+function toggle(values, value, enabled) {
+  const result = new Set(Array.isArray(values) ? values : []);
+  if (enabled) result.add(value);
+  else result.delete(value);
+  return [...result];
+}
+
+function jump(stage, mark = false) {
+  if (mark && data.etapa < 10 && !data.concluidas.includes(data.etapa)) data.concluidas.push(data.etapa);
+  data.etapa = stage;
+  changed();
+  render(true);
+  void saveDraft();
+}
+
+function removeItem(key, index) {
+  const [item] = data[key].splice(index, 1);
+  if (key === 'produtos' || key === 'medidas') {
+    for (const entry of Object.keys(data.associacoes)) {
+      if (entry.split(':').includes(item.id)) delete data.associacoes[entry];
+    }
+  }
+  if (key === 'produtos') for (const step of data.producao) {
+    if (step['Produtos aplicáveis']) step['Produtos aplicáveis'] = step['Produtos aplicáveis'].filter(id => id !== item.id);
+  }
+}
+
+function lock(flag) {
+  working = flag;
+  app.querySelectorAll('button, select, input, textarea').forEach(control => {
+    if (flag && !control.disabled) {
+      control.dataset.locked = '1';
+      control.disabled = true;
+    }
+    if (!flag && control.dataset.locked) {
+      control.disabled = false;
+      delete control.dataset.locked;
+    }
+  });
+}
+
+async function send() {
+  if (new Set(data.concluidas).size !== 10) return note('Passe pelas dez etapas usando Avançar antes de enviar.', true);
+  if (!data.etapas[9]['Prioridades da primeira versão']?.length) return note('Indique pelo menos uma prioridade na etapa 10.', true);
+  if (!data.confirmado) return note('Confirme que o conteúdo foi anonimizado.', true);
+  if (inFlight) await inFlight;
+  clearTimeout(timer);
+  lock(true);
+  note('Enviando respostas…');
+  try {
+    record = await api('/api/resposta', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ dados: data, versao: record?.versao ?? 0 })
+    });
+    dirty = false;
+    render(true);
+  } catch (failure) { note(failure.message, true); }
+  finally { lock(false); }
+}
+
+async function upload() {
+  const file = document.querySelector('#file').files[0];
+  if (!anonymousFile) return note('Confirme que o documento foi anonimizado.', true);
+  if (!file || file.size < 1 || file.size > 10 * 1024 * 1024) return note('Selecione um arquivo de até 10 MB.', true);
+  if (data.anexos.length >= 10) return note('O limite é de 10 arquivos por resposta.', true);
+  lock(true);
+  note('Anexando documento…');
+  try {
+    const entry = await api('/api/anexos', {
+      method: 'POST', headers: { 'Content-Type': 'application/octet-stream', 'X-Nome-Arquivo': encodeURIComponent(file.name) },
+      body: file
+    });
+    data.anexos.push({ ...entry, categoria: category });
+    anonymousFile = false;
+    changed();
+    render();
+  } catch (failure) { note(failure.message, true); }
+  finally { lock(false); }
+}
+
+function update(event) {
+  const control = event.target;
+  const selectLike = control.matches('select,[type=checkbox],[type=radio]');
+  if ((event.type === 'input' && selectLike) || (event.type === 'change' && !selectLike)) return;
+  if (control.id === 'mobile-step') return jump(Number(control.value));
+  if (control.id === 'matrix-product') { matrixProduct = control.value; return render(); }
+  if (control.id === 'role') { role = control.value; return render(); }
+  if (control.id === 'category') { category = control.value; return; }
+  if (control.id === 'anonymous-file') { anonymousFile = control.checked; return; }
+  if (control.id === 'confirmation') data.confirmado = control.checked;
+  else if (control.dataset.question != null) {
+    const label = fields[data.etapa][Number(control.dataset.question)].label;
+    const page = data.etapas[data.etapa];
+    page[label] = control.type === 'checkbox' ? toggle(page[label], control.value, control.checked) : control.value;
+  } else if (control.dataset.collection) {
+    const { collection, item, key } = control.dataset;
+    const entry = data[collection].find(value => value.id === item);
+    entry[key] = control.type === 'checkbox' ? toggle(entry[key], control.value, control.checked) : control.value;
+  } else if (control.dataset.link) {
+    if (control.value) data.associacoes[control.dataset.link] = control.value;
+    else delete data.associacoes[control.dataset.link];
+  } else if (control.dataset.module) {
+    const module = control.dataset.module;
+    data.permissoes[role] ??= {};
+    data.permissoes[role][module] = toggle(data.permissoes[role][module], control.value, control.checked);
+  } else return;
+  changed();
+}
+
+app.addEventListener('input', update);
+app.addEventListener('change', update);
+app.addEventListener('click', async event => {
+  const control = event.target.closest('button[data-action]');
+  if (!control || working) return;
+  const { action, list } = control.dataset; if (action.startsWith('export-')) return exportOffline(action);
+  const index = Number(control.dataset.index);
+  if (action === 'jump') return jump(index);
+  if (action === 'next') return jump(data.etapa + 1, true);
+  if (action === 'back') return jump(data.etapa - 1);
+  if (action === 'save') return saveDraft(true);
+  if (action === 'submit') return send();
+  if (action === 'upload') return upload();
+  if (action === 'more') return loadAdmin(adminPage);
+  if (action === 'view') return viewResponse(control.dataset.protocol);
+  if (action === 'add') {
+    const id = crypto.randomUUID();
+    data[list].push({ id });
+    changed();
+    render();
+    app.querySelector('[data-item="' + id + '"]')?.focus();
+    return;
+  }
+  if (action === 'remove') removeItem(list, index);
+  else if (action === 'detach') data.anexos.splice(index, 1);
+  else if (action === 'move-up' || action === 'move-down') {
+    const [item] = data[list].splice(index, 1);
+    data[list].splice(index + (action === 'move-up' ? -1 : 1), 0, item);
+  } else return;
+  changed();
+  render();
+  const nearest = app.querySelector('[data-list="' + list + '"][data-index="' + index + '"]');
+  (nearest || app.querySelector('[data-action="add"][data-list="' + list + '"]'))?.focus();
+});
+
+window.addEventListener('beforeunload', event => {
+  if (dirty || inFlight || working) {
+    event.preventDefault();
+    event.returnValue = '';
+  }
+});
+
+function showAdmin() {
+  const list = app.querySelector('#admin-list');
+  list.innerHTML = (adminItems.length ? adminItems.map(item => btn('view', esc(date(item.enviado)) + ' · ' + esc(item.protocolo), 'data-protocol="' + esc(item.protocolo) + '"')).join('') :
+    '<p>Nenhuma resposta enviada até o momento.</p>') + (adminPage ? btn('more', 'Carregar mais respostas') : '');
+}
+
+async function loadAdmin(cursor) {
+  try {
+    const page = await api('/api/admin/respostas' + (cursor ? '?antes=' + encodeURIComponent(cursor) : ''));
+    adminItems.push(...page.items);
+    adminPage = page.proximo;
+    showAdmin();
+    note('');
+  } catch (error) { note(error.message, true); }
+}
+
+function values(value, names) {
+  if (Array.isArray(value)) return value.map(item => values(item, names)).filter(Boolean).join(', ');
+  if (value && typeof value === 'object') {
+    return '<dl>' + Object.entries(value).filter(([key, entry]) => key !== 'id' && entry !== '' && entry != null && (!Array.isArray(entry) || entry.length)).map(([key, entry]) =>
+      '<dt>' + esc(key) + '</dt><dd>' + (key === 'Produtos aplicáveis' && Array.isArray(entry) ?
+        entry.map(id => esc(names.get(id) ?? (id === 'todos' ? 'Todos os produtos' : id))).join(', ') : values(entry, names)) + '</dd>').join('') + '</dl>';
+  }
+  return esc(value);
+}
+
+async function viewResponse(protocol) {
+  const base = '/api/admin/' + encodeURIComponent(protocol);
+  try {
+    const response = await api(base);
+    const target = app.querySelector('#admin-details');
+    const { etapas, produtos, medidas, producao, permissoes, associacoes, anexos } = response.dados;
+    const names = new Map([...produtos, ...medidas].map(item => [item.id, item.Nome || 'Item sem nome']));
+    const listGroup = (title, items) => items.length ? '<h3>' + title + '</h3><ol>' + items.map(item => '<li>' + values(item, names) + '</li>').join('') + '</ol>' : '';
+    const groups = {
+      1: listGroup('Produtos cadastrados', produtos),
+      2: listGroup('Medidas cadastradas', medidas) + (Object.keys(associacoes).length ? '<h3>Matriz de medidas</h3><ul>' +
+        Object.entries(associacoes).map(([key, value]) => '<li>' + key.split(':').map(id => esc(names.get(id))).join(' · ') + ' — ' + esc(value) + '</li>').join('') + '</ul>' : ''),
+      4: listGroup('Etapas de produção', producao), 7: values(permissoes, names),
+      8: anexos.length ? '<ul class="file-list">' + anexos.map(file => '<li><span>' + esc(file.categoria) + '</span><a class="button" href="' +
+        base + '/anexos/' + encodeURIComponent(file.id) + '">' + esc(file.nome) + '</a></li>').join('') + '</ul>' : ''
+    };
+    target.innerHTML = '<h3 tabindex="-1">Resposta enviada em ' + esc(date(response.enviado)) + '</h3><p class="help">Protocolo ' +
+      esc(response.protocolo) + '</p><div class="row-actions"><a class="button" href="' + base + '/json">Exportar JSON</a><a class="button" href="' +
+      base + '/csv">Exportar CSV</a></div>' + titles.map((title, index) => '<details><summary>' + esc(title) +
+      '</summary>' + (Object.keys(etapas[index]).length ? values(etapas[index], names) : '') + (groups[index] || '') +
+      (!Object.keys(etapas[index]).length && !groups[index] ? '<p class="help">Sem informações adicionais.</p>' : '') + '</details>').join('');
+    target.querySelector('h3').focus();
+  } catch (failure) { note(failure.message, true); }
+}
+
+async function boot() {
+  const adminPath = location.pathname === '/administracao';
+  try {
+    session = await api('/api/sessao');
+    if (session.conectado) {
+      account.innerHTML = false && (session.admin ? '<a href="/administracao">Administração</a>' : '') + '<a>Sair</a>' || '';
+    }
+    if (!session.conectado) {
+      app.innerHTML = '<section class="card"><h2>' + (adminPath ? 'Área privada' : 'Comece o levantamento') +
+        '</h2><p>Entre com sua conta ChatGPT para preencher o formulário, salvar o rascunho e continuar em outro dispositivo.</p>' +
+        '<a class="button primary" href="' + signIn(adminPath ? '/administracao' : '/') + '" target="_top">Entrar com ChatGPT</a></section>';
+      return;
+    }
+    if (adminPath) {
+      app.innerHTML = session.admin ? '<section class="card"><h2>Respostas recebidas</h2><p class="intro">Selecione uma resposta para consultar, exportar ou baixar os anexos.</p>' +
+        '<div id="admin-list" class="admin-records"></div><p id="save-state" role="status"></p><div id="admin-details" class="admin-details"></div></section>' :
+        '<section class="card"><h2>Acesso restrito</h2><p>Esta área é exclusiva da administração.</p><a class="button" href="/">Abrir formulário</a></section>';
+      if (session.admin) await loadAdmin();
+      return;
+    }
+    record = await api('/api/resposta');
+    if (record?.dados) data = record.dados;
+    render();
+  } catch (failure) {
+    app.innerHTML = '<section class="card"><h2>Formulário indisponível</h2><p>' +
+      esc(failure.message) + '</p><a class="button" href="">Tentar novamente</a></section>';
+  }
+}
+
+void boot();
+</script></body>
+</html>
